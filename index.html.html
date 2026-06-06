@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trading Roadmap 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070a0f;
+    --surface: #0d1117;
+    --card: #111820;
+    --border: #1e2d3d;
+    --accent: #00e5ff;
+    --accent2: #7b61ff;
+    --accent3: #ff6b35;
+    --gold: #ffd700;
+    --warn: #ff4757;
+    --green: #00ff9d;
+    --text: #e0ecf8;
+    --muted: #5a7a9a;
+    --glow: rgba(0,229,255,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ANIMATED BG GRID */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 3rem 0 2rem;
+    position: relative;
+  }
+
+  .header-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 1.2rem;
+  }
+
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.8rem;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* WARNING BOX */
+  .warn-box {
+    background: rgba(255,71,87,0.07);
+    border: 1px solid rgba(255,71,87,0.4);
+    border-left: 3px solid var(--warn);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin: 1.5rem 0;
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: #ffb3ba;
+  }
+
+  .warn-box strong { color: var(--warn); font-family: 'Syne', sans-serif; font-size: 0.8rem; display: block; margin-bottom: 4px; }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin: 2rem 0 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 6px 16px;
+    border-radius: 3px;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .tab:hover { border-color: var(--accent); color: var(--accent); }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+    font-weight: 700;
+    box-shadow: 0 0 16px rgba(0,229,255,0.35);
+  }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* PHASE CARD */
+  .phase {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+    background: var(--card);
+  }
+
+  .phase:hover { border-color: rgba(0,229,255,0.3); }
+
+  .phase-header {
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .phase-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--bg);
+    background: var(--accent);
+    border-radius: 2px;
+    padding: 2px 8px;
+    letter-spacing: 0.1em;
+    min-width: 52px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .phase-num.gold { background: var(--gold); }
+  .phase-num.purple { background: var(--accent2); }
+  .phase-num.orange { background: var(--accent3); }
+  .phase-num.green { background: var(--green); }
+  .phase-num.warn { background: var(--warn); }
+
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    flex: 1;
+    color: #fff;
+  }
+
+  .phase-timeline {
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .phase-chevron {
+    font-size: 0.65rem;
+    color: var(--muted);
+    transition: transform 0.2s;
+    margin-left: 8px;
+  }
+
+  .phase.open .phase-chevron { transform: rotate(90deg); }
+
+  .phase-body {
+    display: none;
+    padding: 0 1.2rem 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .phase.open .phase-body { display: block; }
+
+  .phase-desc {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.8;
+    padding: 0.8rem 0 0.6rem;
+  }
+
+  /* SKILL CHIPS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+    margin: 0.8rem 0;
+  }
+
+  .skill-chip {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.65rem;
+    line-height: 1.5;
+  }
+
+  .skill-chip .sk-label {
+    color: var(--accent);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .skill-chip .sk-detail { color: var(--muted); }
+
+  /* RESOURCE LINKS */
+  .resources {
+    margin-top: 1rem;
+  }
+
+  .res-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .res-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .res-link {
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.15s;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .res-link.free {
+    background: rgba(0,255,157,0.08);
+    border: 1px solid rgba(0,255,157,0.25);
+    color: var(--green);
+  }
+
+  .res-link.free:hover { background: rgba(0,255,157,0.15); }
+
+  .res-link.paid {
+    background: rgba(123,97,255,0.08);
+    border: 1px solid rgba(123,97,255,0.25);
+    color: var(--accent2);
+  }
+
+  .res-link.paid:hover { background: rgba(123,97,255,0.15); }
+
+  .res-link.ai {
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.25);
+    color: var(--accent);
+  }
+
+  .res-link.ai:hover { background: rgba(0,229,255,0.15); }
+
+  /* TOOL CARDS */
+  .tool-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.7rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.7rem;
+    align-items: start;
+  }
+
+  .tool-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .tool-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+
+  .tool-desc {
+    font-size: 0.67rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .tool-badge {
+    font-size: 0.58rem;
+    padding: 2px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-free { background: rgba(0,255,157,0.15); color: var(--green); border: 1px solid rgba(0,255,157,0.3); }
+  .badge-freemium { background: rgba(0,229,255,0.1); color: var(--accent); border: 1px solid rgba(0,229,255,0.25); }
+  .badge-paid { background: rgba(123,97,255,0.1); color: var(--accent2); border: 1px solid rgba(123,97,255,0.25); }
+
+  /* BINARY OPTIONS SECTION */
+  .binary-warn {
+    background: rgba(255,107,53,0.07);
+    border: 1px solid rgba(255,107,53,0.4);
+    border-left: 3px solid var(--accent3);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: #ffcfb0;
+  }
+
+  .binary-warn strong { color: var(--accent3); font-family: 'Syne', sans-serif; display: block; margin-bottom: 4px; }
+
+  /* CHECKLIST */
+  .checklist {
+    margin: 0.8rem 0;
+    list-style: none;
+  }
+
+  .checklist li {
+    padding: 5px 0;
+    font-size: 0.7rem;
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    line-height: 1.6;
+  }
+
+  .checklist li::before {
+    content: '▶';
+    color: var(--accent);
+    font-size: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .checklist li.done::before { content: '✓'; color: var(--green); }
+
+  /* PROGRESS BAR */
+  .roadmap-progress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 1.5rem 0;
+    font-size: 0.6rem;
+    color: var(--muted);
+  }
+
+  .prog-step {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    position: relative;
+    overflow: visible;
+  }
+
+  .prog-step.done { background: var(--green); }
+  .prog-step.current { background: linear-gradient(90deg, var(--accent), var(--accent2)); box-shadow: 0 0 8px var(--glow); }
+
+  .prog-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+    border: 1px solid transparent;
+  }
+
+  .prog-dot.done { background: var(--green); }
+  .prog-dot.current { background: var(--accent); border-color: rgba(0,229,255,0.5); box-shadow: 0 0 8px var(--glow); }
+
+  /* SECTION DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 1.2rem 0;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* TICKER */
+  .ticker-bar {
+    background: rgba(0,229,255,0.04);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 8px 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .ticker-inner {
+    display: flex;
+    gap: 2.5rem;
+    animation: tickerScroll 28s linear infinite;
+    white-space: nowrap;
+    font-size: 0.62rem;
+    color: var(--muted);
+  }
+
+  .ticker-item span { color: var(--green); margin-left: 4px; }
+  .ticker-item span.down { color: var(--warn); }
+
+  @keyframes tickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* PROGRESS TRACKER */
+  .tracker {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tracker-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .tracker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+  }
+
+  .tracker-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tracker-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,255,0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .tracker-item:hover::before { opacity: 1; }
+  .tracker-item.checked { border-color: rgba(0,255,157,0.4); background: rgba(0,255,157,0.04); }
+  .tracker-item.checked::before { opacity: 1; background: linear-gradient(135deg, rgba(0,255,157,0.06), transparent); }
+
+  .tracker-item .ti-check {
+    font-size: 0.6rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .tracker-item.checked .ti-check { color: var(--green); }
+
+  .tracker-item .ti-label {
+    font-size: 0.62rem;
+    color: var(--text);
+    line-height: 1.4;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .tracker-progress {
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-top: 1rem;
+    overflow: hidden;
+  }
+
+  .tracker-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .tracker-stat {
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  .tracker-stat span { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .tool-card { grid-template-columns: auto 1fr; }
+    .tool-badge { grid-column: 2; }
+  }
+
+  .highlight-box {
+    background: rgba(123,97,255,0.06);
+    border: 1px solid rgba(123,97,255,0.25);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.7rem;
+    color: #c8b8ff;
+    line-height: 1.7;
+  }
+
+  .highlight-box strong { color: var(--accent2); font-family: 'Syne', sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-tag">2026 Edition · Updated</div>
+    <h1>Trading Roadmap</h1>
+    <p>Your complete guide from Forex basics → Binary Options → Advanced strategies — with AI tools, resources, and a progress tracker.</p>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      <span class="ticker-item">EUR/USD <span>+0.42%</span></span>
+      <span class="ticker-item">GBP/JPY <span class="down">-0.18%</span></span>
+      <span class="ticker-item">BTC/USD <span>+2.14%</span></span>
+      <span class="ticker-item">XAU/USD <span>+0.87%</span></span>
+      <span class="ticker-item">S&P 500 <span class="down">-0.31%</span></span>
+      <span class="ticker-item">NAS100 <span>+0.55%</span></span>
+      <span class="ticker-item">USD/CAD <span class="down">-0.22%</span></span>
+      <span class="ticker-item">AUD/USD <span>+0.11%</span></span>
+      <!-- duplicate for loop -->
+      <span class="ticker-item">EUR/USD <span>+0.42%</span></span>
+      <span class="ticker-item">GBP/JPY <span class="down">-0.18%</span></span>
+      <span class="ticker-item">BTC/USD <span>+2.14%</span></span>
+      <span class="ticker-item">XAU/USD <span>+0.87%</span></span>
+      <span class="ticker-item">S&P 500 <span class="down">-0.31%</span></span>
+      <span class="ticker-item">NAS100 <span>+0.55%</span></span>
+      <span class="ticker-item">USD/CAD <span class="down">-0.22%</span></span>
+      <span class="ticker-item">AUD/USD <span>+0.11%</span></span>
+    </div>
+  </div>
+
+  <!-- WARNING -->
+  <div class="warn-box">
+    <strong>⚠ Important Before You Start</strong>
+    Most retail traders lose money. The well-known "90-90-90" rule — 90% of beginners lose 90% of their capital within 90 days — is supported by real broker data. This roadmap is designed to be the exception: education first, real money last. Never trade money you can't afford to lose. Binary options specifically carry extremely high fraud and scam risk at offshore brokers — details in the Binary Options tab.
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('roadmap')">📍 Roadmap</button>
+    <button class="tab" onclick="showTab('binary')">⚡ Binary Options</button>
+    <button class="tab" onclick="showTab('tools')">🤖 AI Tools</button>
+    <button class="tab" onclick="showTab('tracker')">✅ My Progress</button>
+  </div>
+
+  <!-- ====== ROADMAP TAB ====== -->
+  <div class="section active" id="tab-roadmap">
+
+    <div class="divider">Your Learning Journey</div>
+
+    <!-- PHASE 0 -->
+    <div class="phase open">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-num">PHASE 0</span>
+        <span class="phase-title">Financial Foundations &amp; Money Mindset</span>
+        <span class="phase-timeline">Week 1–2</span>
+        <span class="phase-chevron">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-desc">Before touching any platform, you need to understand how money actually moves — interest rates, inflation, central banks, and why prices change. Most beginners skip this and it costs them everything. This is your invisible edge.</p>
+        <div class="skills-grid">
+          <div class="skill-chip"><span class="sk-label">How Markets Work</span><span class="sk-detail">Supply/demand, buyers vs. sellers, bid/ask spread</span></div>
+          <div class="skill-chip"><span class="sk-label">Central Banks</span><span class="sk-detail">Federal Reserve, ECB, BOJ — why their decisions move prices</span></div>
+          <div class="skill-chip"><span class="sk-label">Economic Indicators</span><span class="sk-detail">CPI, NFP, GDP, interest rates — the data that moves forex</span></div>
+          <div class="skill-chip"><span class="sk-label">Risk vs. Reward</span><span class="sk-detail">The math behind why risk management is everything</span></div>
+        </div>
+        <div class="resources">
+          <span class="res-label">Resources</span>
+          <div class="res-grid">
+            <a href="https://www.babypips.com/learn/forex" target="_blank" class="res-link free">BabyPips School (Free)</a>
+            <a href="https://www.investopedia.com/forex-4689679" target="_blank" class="res-link free">Investopedia Forex (Free)</a>
+            <a href="https://www.youtube.com/@RayDalio" target="_blank" class="res-link free">Ray Dalio: How Economy Works (Free)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 1 -->
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-num gold">PHASE 1</span>
+        <span class="phase-title">Forex Fundamentals — Pairs, Pips &amp; Orders</span>
+        <span class="phase-timeline">Week 3–6</span>
+        <span class="phase-chevron">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-desc">Now you learn the language of forex. Currency pairs, pip values, lot sizes, leverage — all the mechanics. You'll open a demo account and just observe. Don't trade real money yet. The goal here is fluency, not profit.</p>
+        <div class="skills-grid">
+          <div class="skill-chip"><span class="sk-label">Currency Pairs</span><span class="sk-detail">Majors (EUR/USD, GBP/USD), minors, exotics</span></div>
+          <div class="skill-chip"><span class="sk-label">Pips &amp; Lots</span><span class="sk-detail">Calculating pip value, micro/mini/standard lots</span></div>
+          <div class="skill-chip"><span class="sk-label">Order Types</span><span class="sk-detail">Market, limit, stop-loss, take-profit, trailing stop</span></div>
+          <div class="skill-chip"><span class="sk-label">Leverage &amp; Margin</span><span class="sk-detail">How 1:100 leverage works — and why it's dangerous</span></div>
+          <div class="skill-chip"><span class="sk-label">Demo Trading</span><span class="sk-detail">Open a MetaTrader 5 demo — trade 30 days risk-free</span></div>
+          <div class="skill-chip"><span class="sk-label">Session Times</span><span class="sk-detail">London, New York, Tokyo sessions — when to trade</span></div>
+        </div>
+        <div class="resources">
+          <span class="res-label">Free Resources</span>
+          <div class="res-grid">
+            <a href="https://www.babypips.com/learn/forex/school-of-pipsology" target="_blank" class="res-link free">BabyPips Pipsology</a>
+            <a href="https://www.metatrader5.com/en/trading-platform" target="_blank" class="res-link free">MT5 Demo Account</a>
+            <a href="https://forex.tradingcharts.com" target="_blank" class="res-link free">Live Forex Charts</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-num purple">PHASE 2</span>
+        <span class="phase-title">Technical Analysis — Charts, Patterns &amp; Indicators</span>
+        <span class="phase-timeline">Month 2–3</span>
+        <span class="phase-chevron">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-desc">This is where most traders live. You'll learn to read price charts like a language — recognizing patterns before they complete, understanding what indicators actually measure, and distinguishing signal from noise. TradingView becomes your home base.</p>
+        <div class="skills-grid">
+          <div class="skill-chip"><span class="sk-label">Candlestick Patterns</span><span class="sk-detail">Doji, engulfing, hammer, pin bar, shooting star</span></div>
+          <div class="skill-chip"><span class="sk-label">Support &amp; Resistance</span><span class="sk-detail">Key price levels that act as floors and ceilings</span></div>
+          <div class="skill-chip"><span class="sk-label">Trend Lines</span><span class="sk-detail">Identifying higher highs/lows and lower highs/lows</span></div>
+          <div class="skill-chip"><span class="sk-label">Moving Averages</span><span class="sk-detail">SMA, EMA — understanding trend direction</span></div>
+          <div class="skill-chip"><span class="sk-label">RSI, MACD, Bollinger</span><span class="sk-detail">Momentum and overbought/oversold conditions</span></div>
+          <div class="skill-chip"><span class="sk-label">Fibonacci Retracement</span><span class="sk-detail">Using golden ratio levels to find entries</span></div>
+          <div class="skill-chip"><span class="sk-label">Chart Patterns</span><span class="sk-detail">Head &amp; shoulders, double top/bottom, flags, wedges</span></div>
+          <div class="skill-chip"><span class="sk-label">Multiple Timeframes</span><span class="sk-detail">Using H4 for direction, H1 for entry timing</span></div>
+        </div>
+        <div class="resources">
+          <span class="res-label">Resources</span>
+          <div class="res-grid">
+            <a href="https://www.tradingview.com" target="_blank" class="res-link free">TradingView (Free Charts)</a>
+            <a href="https://www.investopedia.com/technical-analysis-4689657" target="_blank" class="res-link free">Investopedia TA Guide</a>
+            <a href="https://www.youtube.com/@TheMovingAverage" target="_blank" class="res-link free">The Moving Average (YT)</a>
+            <a href="https://school.stockcharts.com" target="_blank" class="res-link free">StockCharts School</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-num orange">PHASE 3</span>
+        <span class="phase-title">Risk Management — The #1 Skill That Saves You</span>
+        <span class="phase-timeline">Month 3–4 (Ongoing)</span>
+        <span class="phase-chevron">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-desc">This is the most important phase of your entire journey. Traders don't fail because they can't read charts — they fail because they take oversized positions, move their stop-losses, and revenge-trade after losses. Master this before trading real money.</p>
+        <div class="highlight-box">
+          <strong>The 1% Rule:</strong> Never risk more than 1–2% of your total account on any single trade. If you have $500, max loss per trade = $5–$10. This means you can lose 50 trades in a row and still have capital left to recover. Most beginners risk 20–30% per trade and blow up in days.
+        </div>
+        <div class="skills-grid">
+          <div class="skill-chip"><span class="sk-label">Position Sizing</span><span class="sk-detail">Calculate exact lot size based on account % risk</span></div>
+          <div class="skill-chip"><span class="sk-label">Stop-Loss Discipline</span><span class="sk-detail">Setting stops based on structure, not emotions</span></div>
+          <div class="skill-chip"><span class="sk-label">Risk:Reward Ratio</span><span class="sk-detail">Never take a trade below 1:2 R:R minimum</span></div>
+          <div class="skill-chip"><span class="sk-label">Drawdown Management</span><span class="sk-detail">Rules for when to stop trading after losses</span></div>
+          <div class="skill-chip"><span class="sk-label">Trade Journaling</span><span class="sk-detail">Log every trade: why in, why out, emotion state</span></div>
+          <div class="skill-chip"><span class="sk-label">Correlation Risk</span><span class="sk-detail">Not over-exposing to correlated pairs simultaneously</span></div>
+        </div>
+        <div class="resources">
+          <span class="res-label">Free Tools</span>
+          <div class="res-grid">
+            <a href="https://www.myfxbook.com/forex-calculators/position-size" target="_blank" class="res-link free">Myfxbook Position Calc</a>
+            <a href="https://edgewonk.com" target="_blank" class="res-link paid">EdgeWonk Journal ($30)</a>
+            <a href="https://tradingrush.net/calculators/forex-position-size-calculator/" target="_blank" class="res-link free">Forex Position Calculator</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-num green">PHASE 4</span>
+        <span class="phase-title">Strategy Development — Building Your Edge</span>
+        <span class="phase-timeline">Month 4–6</span>
+        <span class="phase-chevron">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-desc">Now you build a specific, repeatable trading strategy. The best beginners in 2026 are using Smart Money Concepts (SMC) or classic price action. Pick ONE strategy, backtest it 100+ times historically, then forward test it on demo for 30–60 days before touching live money.</p>
+        <div class="skills-grid">
+          <div class="skill-chip"><span class="sk-label">Price Action</span><span class="sk-detail">Trading based purely on candles and structure, no indicators</span></div>
+          <div class="skill-chip"><span class="sk-label">Smart Money Concepts</span><span class="sk-detail">Order blocks, fair value gaps, liquidity sweeps (trending in 2026)</span></div>
+          <div class="skill-chip"><span class="sk-label">Breakout Trading</span><span class="sk-detail">Trading range expansions with momentum confirmation</span></div>
+          <div class="skill-chip"><span class="sk-label">Scalping vs. Swing</span><span class="sk-detail">Choose your timeframe — scalping is high-stress, swing is lower</span></div>
+          <div class="skill-chip"><span class="sk-label">Backtesting</span><span class="sk-detail">Test your strategy on 6–12 months of historical data</span></div>
+          <div class="skill-chip"><span class="sk-label">Trading Plan</span><span class="sk-detail">Written rules: entry criteria, exit, position size, max daily loss</span></div>
+        </div>
+        <div class="resources">
+          <span class="res-label">Resources</span>
+          <div class="res-grid">
+            <a href="https://www.youtube.com/@ICT_Mentorship" target="_blank" class="res-link free">ICT Mentorship (SMC, Free)</a>
+            <a href="https://tradingwithrayner.com" target="_blank" class="res-link free">Rayner Teo (Price Action)</a>
+            <a href="https://forex.tradingcharts.com/learning/fundamental/index.html" target="_blank" class="res-link free">Forex Strategy Library</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-num warn">PHASE 5</span>
+        <span class="phase-title">Go Live — Real Money, Small Size</span>
+        <span class="phase-timeline">Month 6–12</span>
+        <span class="phase-chevron">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-desc">Only go live when: (1) your demo results are consistently profitable for 60+ days, (2) you have a written trading plan, (3) you've journaled at least 50 trades, and (4) you can emotionally handle losing. Start with $100–$500 max. Treat every loss as tuition.</p>
+        <div class="skills-grid">
+          <div class="skill-chip"><span class="sk-label">Broker Selection</span><span class="sk-detail">Use regulated brokers: IG, OANDA, Forex.com, IC Markets</span></div>
+          <div class="skill-chip"><span class="sk-label">Micro Lots Only</span><span class="sk-detail">Start with 0.01 lots — protect capital while building confidence</span></div>
+          <div class="skill-chip"><span class="sk-label">Weekly Reviews</span><span class="sk-detail">Analyze every trade: what worked, what didn't, patterns</span></div>
+          <div class="skill-chip"><span class="sk-label">Emotional Discipline</span><span class="sk-detail">No revenge trading, no doubling down, walk away after 2 losses</span></div>
+        </div>
+        <div class="resources">
+          <span class="res-label">Regulated Brokers (US)</span>
+          <div class="res-grid">
+            <a href="https://www.oanda.com" target="_blank" class="res-link free">OANDA (CFTC Regulated)</a>
+            <a href="https://www.forex.com" target="_blank" class="res-link free">Forex.com (NFA Member)</a>
+            <a href="https://www.ig.com" target="_blank" class="res-link free">IG Group</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 6 -->
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-num" style="background:#e040fb">PHASE 6</span>
+        <span class="phase-title">Level Up — Prop Firms, Automation &amp; Diversification</span>
+        <span class="phase-timeline">Month 12+</span>
+        <span class="phase-chevron">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-desc">After consistent live profitability for 3+ months, the modern path to scaling isn't depositing more — it's prop firms. Companies like FTMO, Apex Trader Funding, and The 5%ers give you $25K–$200K accounts in exchange for passing a challenge and splitting profits 80/20+. This is how retail traders get institutional capital in 2026.</p>
+        <div class="skills-grid">
+          <div class="skill-chip"><span class="sk-label">Prop Firm Challenges</span><span class="sk-detail">FTMO, Apex, The 5%ers — pass challenge, get funded</span></div>
+          <div class="skill-chip"><span class="sk-label">EA / Bot Trading</span><span class="sk-detail">Automate your strategy via MT5 Expert Advisors</span></div>
+          <div class="skill-chip"><span class="sk-label">Diversify Assets</span><span class="sk-detail">Add Gold (XAU), indices (NAS100), crypto to your pairs</span></div>
+          <div class="skill-chip"><span class="sk-label">Copy Trading</span><span class="sk-detail">eToro, Myfxbook — passive income from your track record</span></div>
+          <div class="skill-chip"><span class="sk-label">Portfolio Investing</span><span class="sk-detail">Layer in ETFs, index funds alongside active trading</span></div>
+          <div class="skill-chip"><span class="sk-label">Tax &amp; Accounting</span><span class="sk-detail">Track gains/losses, understand trader tax rules in your country</span></div>
+        </div>
+        <div class="resources">
+          <span class="res-label">Prop Firms</span>
+          <div class="res-grid">
+            <a href="https://ftmo.com" target="_blank" class="res-link paid">FTMO (from $155)</a>
+            <a href="https://apextraderfunding.com" target="_blank" class="res-link paid">Apex Trader Funding</a>
+            <a href="https://the5ers.com" target="_blank" class="res-link paid">The 5%ers</a>
+            <a href="https://www.myfxbook.com" target="_blank" class="res-link free">Myfxbook AutoTrade</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== BINARY OPTIONS TAB ====== -->
+  <div class="section" id="tab-binary">
+    <div class="binary-warn">
+      <strong>🟠 Read This First — Binary Options in 2026</strong>
+      Binary options were mostly banned in Europe (ESMA ban still active) and are extremely tightly regulated in the US. The internet is flooded with fraudulent offshore platforms. The FBI, CFTC, and SEC all have active consumer warnings about this space. That said, legal, regulated binary options DO exist in the US — here's exactly what you need to know.
+    </div>
+
+    <div class="phase open">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-num">WHAT IS IT</span>
+        <span class="phase-title">How Binary Options Actually Work</span>
+        <span class="phase-chevron">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-desc">A binary option is a yes/no bet: will EUR/USD be above 1.0800 at 3:00 PM? If yes, you win a fixed payout (typically 70–90% of your stake). If no, you lose your entire stake. There's no middle ground — no cutting losses early, no letting winners run. The binary structure means the house math is stacked against you: to profit long-term you need to win significantly more than 55% of trades just to break even.</p>
+        <div class="skills-grid">
+          <div class="skill-chip"><span class="sk-label">High/Low Options</span><span class="sk-detail">Predict if price ends above or below a strike — simplest type</span></div>
+          <div class="skill-chip"><span class="sk-label">One-Touch Options</span><span class="sk-detail">Price must touch a target level at any point before expiry</span></div>
+          <div class="skill-chip"><span class="sk-label">60-Second Options</span><span class="sk-detail">Ultra-short expiry — essentially pure speculation</span></div>
+          <div class="skill-chip"><span class="sk-label">Range/Boundary</span><span class="sk-detail">Will price stay within or break out of a defined range?</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-num warn">LEGAL</span>
+        <span class="phase-title">Where Binary Options Are Legal in the US</span>
+        <span class="phase-chevron">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-desc">In the US, binary options are only legal when traded on CFTC/SEC-designated contract markets (DCMs). There are three regulated US exchanges:</p>
+        <ul class="checklist">
+          <li><strong>Nadex (North American Derivatives Exchange)</strong> — The most retail-accessible. Regulated by CFTC. Offers forex, commodities, stock index binaries.</li>
+          <li><strong>Chicago Mercantile Exchange (CME)</strong> — Institutional-grade. Event contracts and economic data binaries.</li>
+          <li><strong>Cantor Exchange</strong> — Smaller but also CFTC-regulated.</li>
+        </ul>
+        <div class="highlight-box">
+          <strong>Key Rule:</strong> If a binary options platform is NOT on this list, it is operating illegally in the US and is almost certainly a scam. Never deposit money with any platform that can't show CFTC or SEC registration. Verify at <strong>nfa.futures.org</strong>.
+        </div>
+        <div class="resources">
+          <span class="res-label">Verify &amp; Learn</span>
+          <div class="res-grid">
+            <a href="https://www.nadex.com" target="_blank" class="res-link free">Nadex (US Regulated)</a>
+            <a href="https://nfa.futures.org/basicnet/" target="_blank" class="res-link free">NFA Broker Verification</a>
+            <a href="https://www.cftc.gov/BinaryOptionsFraud/index.htm" target="_blank" class="res-link free">CFTC Fraud Warning</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-num orange">SCAMS</span>
+        <span class="phase-title">Red Flags — How to Spot Binary Fraud</span>
+        <span class="phase-chevron">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-desc">The binary options scam industry in 2025–2026 still actively targets beginners with Instagram ads, fake testimonials, and WhatsApp groups. Here are the exact red flags, per the FBI and CFTC:</p>
+        <ul class="checklist">
+          <li>Promises of "guaranteed" returns or "95% win rate signals"</li>
+          <li>Offshore registration (Seychelles, Vanuatu, Cyprus) — no US address</li>
+          <li>Cannot be verified on NFA or CFTC databases</li>
+          <li>Withdrawals require paying a "tax" or "fee" first (classic scam)</li>
+          <li>Pressure to deposit more money to "unlock" earnings</li>
+          <li>Fake reviews, fake photos, doctored performance screenshots</li>
+          <li>Account managers who call you with "exclusive signals"</li>
+          <li>No verifiable physical address or customer service</li>
+        </ul>
+        <div class="binary-warn">
+          <strong>Rule of Thumb:</strong> If someone is promoting binary options trading to you on social media and offering to manage your money or send you signals — it is a scam. 100% of the time. Report to the CFTC at cftc.gov/Whistleblower and the FTC at reportfraud.ftc.gov.
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-num green">STRATEGY</span>
+        <span class="phase-title">Legal Binary Options Strategy (Nadex)</span>
+        <span class="phase-chevron">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-desc">If you're committed to binary options after learning forex, here's a realistic approach on Nadex. The key difference from offshore brokers: Nadex is a real exchange where you're trading against other market participants, not against a house book. Your forex skills (support/resistance, trend, key levels) directly apply here.</p>
+        <ul class="checklist">
+          <li>Complete forex Phases 1–3 first — binary success requires chart-reading skill</li>
+          <li>Use Nadex's free demo to practice for 30+ days before funding</li>
+          <li>Trade during high-liquidity sessions (London open, New York overlap)</li>
+          <li>Use binary options with 1–2 hour expiries minimum (avoid 60-second)</li>
+          <li>Only trade with-trend setups confirmed by S/R levels</li>
+          <li>Max risk per trade: 2% of account balance</li>
+          <li>Keep a journal of every trade — review weekly</li>
+        </ul>
+        <div class="resources">
+          <span class="res-label">Getting Started on Nadex</span>
+          <div class="res-grid">
+            <a href="https://www.nadex.com/education" target="_blank" class="res-link free">Nadex Education Center</a>
+            <a href="https://www.nadex.com/trading-platform/demo-account" target="_blank" class="res-link free">Nadex Free Demo</a>
+            <a href="https://www.binaryoptions.net/us" target="_blank" class="res-link free">Binary Options US Guide 2026</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== AI TOOLS TAB ====== -->
+  <div class="section" id="tab-tools">
+    <div class="divider">Free &amp; Freemium AI Tools Stack — 2026</div>
+
+    <div class="highlight-box">
+      <strong>Your Ideal Beginner Stack (All Free or Free Tier):</strong>
+      TradingView (charting) → BabyPips (education) → Myfxbook (analytics) → MT5 (execution) → TradeZella or Notion (journaling) → Claude/ChatGPT (strategy analysis &amp; tutor)
+    </div>
+
+    <div class="divider">Charting &amp; Analysis</div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📊</div>
+      <div>
+        <div class="tool-name">TradingView</div>
+        <div class="tool-desc">The gold standard for charting in 2026. Free tier includes real-time forex data, community indicators, and Pine Script for building custom AI-assisted strategies. Best overall free tool for any trader.</div>
+      </div>
+      <span class="tool-badge badge-freemium">Free+</span>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🧠</div>
+      <div>
+        <div class="tool-name">ChartingLens</div>
+        <div class="tool-desc">Free AI buy/sell signals, auto pattern recognition, and a plain-English backtester. Has a conversational AI trading assistant built in. Free tier is genuinely useful.</div>
+      </div>
+      <span class="tool-badge badge-freemium">Free+</span>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📈</div>
+      <div>
+        <div class="tool-name">Tickeron</div>
+        <div class="tool-desc">AI pattern recognition across 100+ forex pairs with confidence-rated predictions. Free preview tier available. Covers stocks, crypto, and ETFs too — good for diversification phase.</div>
+      </div>
+      <span class="tool-badge badge-freemium">Free Preview</span>
+    </div>
+
+    <div class="divider">Automation &amp; Execution</div>
+
+    <div class="tool-card">
+      <div class="tool-icon">⚙️</div>
+      <div>
+        <div class="tool-name">MetaTrader 5 (MT5)</div>
+        <div class="tool-desc">Free platform for executing trades, running Expert Advisors (automated bots), and backtesting. The industry standard. Your broker will connect to this. Strategy Tester is free and powerful.</div>
+      </div>
+      <span class="tool-badge badge-free">100% Free</span>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🤖</div>
+      <div>
+        <div class="tool-name">Capitalise.ai</div>
+        <div class="tool-desc">No-code automation — write trading rules in plain English ("buy EUR/USD when RSI crosses 30 from below") and it creates the automated strategy. Free tier available, great for beginners learning automation.</div>
+      </div>
+      <span class="tool-badge badge-freemium">Free+</span>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🔁</div>
+      <div>
+        <div class="tool-name">QuantConnect / LEAN</div>
+        <div class="tool-desc">Open-source algorithmic trading engine. Use Python or C# to build, backtest, and deploy fully automated strategies. Free community tier. For when you're ready to go full quant.</div>
+      </div>
+      <span class="tool-badge badge-freemium">Free+</span>
+    </div>
+
+    <div class="divider">Journaling &amp; Performance</div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📓</div>
+      <div>
+        <div class="tool-name">TradeZella (Zella AI)</div>
+        <div class="tool-desc">AI that analyzes YOUR specific trading history, tags every trade, identifies patterns in your mistakes, and answers questions about your performance. The most personalized AI coaching tool available. From $29/mo.</div>
+      </div>
+      <span class="tool-badge badge-paid">From $29/mo</span>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🌐</div>
+      <div>
+        <div class="tool-name">Myfxbook</div>
+        <div class="tool-desc">Free trade tracker that connects directly to your MT4/MT5 account. Auto-analyzes performance, drawdown, win rate, and compares you to other traders. Also has copy trading and position size calculators.</div>
+      </div>
+      <span class="tool-badge badge-free">100% Free</span>
+    </div>
+
+    <div class="divider">AI Tutors &amp; Research Assistants</div>
+
+    <div class="tool-card">
+      <div class="tool-icon">💬</div>
+      <div>
+        <div class="tool-name">Claude (Anthropic) — You're Here!</div>
+        <div class="tool-desc">Use Claude to explain any trading concept, analyze chart setups you describe, quiz yourself on patterns, review your trading plan, explain what moved the market today, or build custom spreadsheets and calculators. Free on claude.ai.</div>
+      </div>
+      <span class="tool-badge badge-free">Free</span>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🔍</div>
+      <div>
+        <div class="tool-name">Perplexity AI</div>
+        <div class="tool-desc">Best for real-time market research — "What moved USD/JPY today?" "What did the Fed say last week?" Gets you sourced, current answers instantly. Free tier is excellent for daily market context.</div>
+      </div>
+      <span class="tool-badge badge-free">Free</span>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📰</div>
+      <div>
+        <div class="tool-name">Forex Factory Calendar</div>
+        <div class="tool-desc">The essential free economic calendar. Shows every news event with expected impact (high/medium/low), consensus forecast, and actual results the moment they release. Critical for avoiding trading into news spikes.</div>
+      </div>
+      <span class="tool-badge badge-free">100% Free</span>
+    </div>
+  </div>
+
+  <!-- ====== PROGRESS TRACKER TAB ====== -->
+  <div class="section" id="tab-tracker">
+    <div class="divider">Track Your Progress</div>
+    <p style="font-size:0.7rem; color:var(--muted); margin-bottom:1.2rem; line-height:1.7;">Click items to mark them complete. Your progress saves in your browser.</p>
+
+    <div class="tracker">
+      <div class="tracker-title">Phase 0 — Financial Foundations</div>
+      <div class="tracker-grid" id="phase0-grid">
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p0-1">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">How markets work (supply/demand)</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p0-2">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Central banks &amp; interest rates</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p0-3">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Economic indicators (CPI, NFP)</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p0-4">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Completed BabyPips intro module</div>
+        </div>
+      </div>
+      <div class="tracker-progress"><div class="tracker-progress-fill" id="prog-p0" style="width:0%"></div></div>
+      <div class="tracker-stat" id="stat-p0"><span>0</span> / 4 complete</div>
+    </div>
+
+    <div class="tracker">
+      <div class="tracker-title">Phase 1 — Forex Fundamentals</div>
+      <div class="tracker-grid" id="phase1-grid">
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p1-1">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Understand currency pairs</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p1-2">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Calculate pip values &amp; lot sizes</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p1-3">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Know all order types</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p1-4">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Opened MT5 demo account</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p1-5">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Understand leverage &amp; margin</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p1-6">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Know major trading sessions</div>
+        </div>
+      </div>
+      <div class="tracker-progress"><div class="tracker-progress-fill" id="prog-p1" style="width:0%"></div></div>
+      <div class="tracker-stat" id="stat-p1"><span>0</span> / 6 complete</div>
+    </div>
+
+    <div class="tracker">
+      <div class="tracker-title">Phase 2 — Technical Analysis</div>
+      <div class="tracker-grid" id="phase2-grid">
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p2-1">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Can read candlestick patterns</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p2-2">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Draw support &amp; resistance</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p2-3">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Use RSI and MACD</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p2-4">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Identify moving averages</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p2-5">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Fibonacci retracement levels</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p2-6">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Spot H&amp;S, double top/bottom</div>
+        </div>
+      </div>
+      <div class="tracker-progress"><div class="tracker-progress-fill" id="prog-p2" style="width:0%"></div></div>
+      <div class="tracker-stat" id="stat-p2"><span>0</span> / 6 complete</div>
+    </div>
+
+    <div class="tracker">
+      <div class="tracker-title">Phase 3 — Risk Management</div>
+      <div class="tracker-grid" id="phase3-grid">
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p3-1">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Can calculate position size</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p3-2">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Set stop-losses on every trade</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p3-3">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Only take 1:2+ R:R trades</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p3-4">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Started a trade journal</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p3-5">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">50 journal entries logged</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p3-6">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Never moved a stop-loss to lose more</div>
+        </div>
+      </div>
+      <div class="tracker-progress"><div class="tracker-progress-fill" id="prog-p3" style="width:0%"></div></div>
+      <div class="tracker-stat" id="stat-p3"><span>0</span> / 6 complete</div>
+    </div>
+
+    <div class="tracker">
+      <div class="tracker-title">Phase 4–6 — Advanced</div>
+      <div class="tracker-grid" id="phase4-grid">
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p4-1">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Chosen &amp; tested a strategy</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p4-2">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">100 backtested trades</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p4-3">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Written trading plan created</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p4-4">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">60 profitable demo days</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p4-5">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Live account opened (regulated)</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p4-6">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Profitable 3+ months live</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p4-7">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Passed a prop firm challenge</div>
+        </div>
+        <div class="tracker-item" onclick="toggleCheck(this)" data-key="p4-8">
+          <div class="ti-check">○ <span>Not done</span></div>
+          <div class="ti-label">Automated at least one strategy</div>
+        </div>
+      </div>
+      <div class="tracker-progress"><div class="tracker-progress-fill" id="prog-p4" style="width:0%"></div></div>
+      <div class="tracker-stat" id="stat-p4"><span>0</span> / 8 complete</div>
+    </div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+  // TAB SWITCHING
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // ACCORDION
+  function togglePhase(header) {
+    const phase = header.parentElement;
+    phase.classList.toggle('open');
+  }
+
+  // PROGRESS TRACKER
+  const phaseConfigs = [
+    { gridId: 'phase0-grid', progId: 'prog-p0', statId: 'stat-p0', total: 4 },
+    { gridId: 'phase1-grid', progId: 'prog-p1', statId: 'stat-p1', total: 6 },
+    { gridId: 'phase2-grid', progId: 'prog-p2', statId: 'stat-p2', total: 6 },
+    { gridId: 'phase3-grid', progId: 'prog-p3', statId: 'stat-p3', total: 6 },
+    { gridId: 'phase4-grid', progId: 'prog-p4', statId: 'stat-p4', total: 8 },
+  ];
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const key = el.dataset.key;
+    const checkEl = el.querySelector('.ti-check');
+    if (el.classList.contains('checked')) {
+      checkEl.innerHTML = '✓ <span style="color:var(--green)">Done!</span>';
+      try { localStorage.setItem('trading_' + key, '1'); } catch(e) {}
+    } else {
+      checkEl.innerHTML = '○ <span>Not done</span>';
+      try { localStorage.removeItem('trading_' + key); } catch(e) {}
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    phaseConfigs.forEach(cfg => {
+      const grid = document.getElementById(cfg.gridId);
+      if (!grid) return;
+      const items = grid.querySelectorAll('.tracker-item');
+      const done = grid.querySelectorAll('.tracker-item.checked').length;
+      const pct = Math.round((done / cfg.total) * 100);
+      document.getElementById(cfg.progId).style.width = pct + '%';
+      const statEl = document.getElementById(cfg.statId);
+      statEl.innerHTML = '<span>' + done + '</span> / ' + cfg.total + ' complete';
+    });
+  }
+
+  // LOAD SAVED STATE
+  function loadSavedState() {
+    document.querySelectorAll('.tracker-item[data-key]').forEach(el => {
+      const key = el.dataset.key;
+      try {
+        if (localStorage.getItem('trading_' + key)) {
+          el.classList.add('checked');
+          el.querySelector('.ti-check').innerHTML = '✓ <span style="color:var(--green)">Done!</span>';
+        }
+      } catch(e) {}
+    });
+    updateProgress();
+  }
+
+  loadSavedState();
+</script>
+
+</body>
+</html>
